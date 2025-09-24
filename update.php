@@ -21,7 +21,7 @@ declare(strict_types=1);
 // ----------------------------------------------------------------------------
 
 // Your GitHub repo in "username/repo" format.
-const GITHUB_REPO = 'fattain-naime/currency-rate-auto-update';
+const GITHUB_REPO = 'username/repo'; // <-- CHANGE THIS TO YOUR REPO
 
 // Path to version.json (or replace with .txt if preferred).
 const CURRENT_VERSION_JSON = __DIR__ . '/version.json';
@@ -35,8 +35,8 @@ const BACKUP_DIR = __DIR__ . '/backups';
 const GITHUB_TOKEN = '';
 
 // Access control: require a logged-in user by default. Set ADMIN to true to further restrict.
-const ACCESS_REQUIRE_LOGIN = false;
-const ACCESS_REQUIRE_ADMIN = false;
+const ACCESS_REQUIRE_LOGIN = false; // Set to true to require login
+const ACCESS_REQUIRE_ADMIN = false; // Set to true to require admin role
 
 // Where to redirect unauthenticated/unauthorized users (relative or absolute URL)
 const HOME_URL = '..';
@@ -46,10 +46,10 @@ const HOME_URL = '..';
 // ----------------------------------------------------------------------------
 error_reporting(E_ALL);
 // Production: do not display errors to clients; log them instead
-ini_set('display_errors', '0');
-ini_set('log_errors', '1');
+ini_set('display_errors', '0');  // Change to '1' for debugging
+ini_set('log_errors', '1'); // Ensure errors are logged
 if (!ini_get('error_log')) {
-    @ini_set('error_log', __DIR__ . '/update.log');
+    @ini_set('error_log', __DIR__ . '/update.log'); 
 }
 set_time_limit(300);
 date_default_timezone_set('UTC');
@@ -93,7 +93,7 @@ function str_starts_with_safe(string $haystack, string $needle): bool {
 }
 
 /**
- * Call GitHub API (authenticated if GITHUB_TOKEN env var is set).
+ * Call GitHub API (authenticated if GITHUB_TOKEN var is set).
  */
 function gh_get(string $url): ?array {
     $ch = curl_init();
@@ -498,7 +498,6 @@ $changelogHtml = convertMarkdownToHtml($changelog);
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Application Update</title>
   <style>
-    /* Styles from your modern UI */
     * { margin:0; padding:0; box-sizing:border-box; }
     body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
     .update-container { background:#fff; border-radius:16px; box-shadow:0 20px 40px rgba(0,0,0,.1); max-width:560px; width:100%; overflow:hidden; position:relative; }
